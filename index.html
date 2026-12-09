@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b5cad">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>식수 체크</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="toast"></div>
+<div id="flash"></div>
+
+<!-- 홈 -->
+<section id="v-home" class="view">
+  <div class="home-top">
+    <div class="home-title">식수 체크</div>
+    <div id="clock" class="clock"></div>
+    <div id="homeCnt" class="home-cnt"></div>
+  </div>
+  <button id="goScan" class="bigbtn green">QR 인식</button>
+  <button id="goAdmin" class="bigbtn blue">관리자 모드</button>
+  <div id="homeStatus" class="status"></div>
+  <button id="installBtn" class="btn sub" hidden>앱으로 설치하기</button>
+  <div id="ver" class="ver"></div>
+</section>
+
+<!-- QR 인식 -->
+<section id="v-scan" class="view" hidden>
+  <div class="bar"><button class="back" data-back>← 홈</button><div class="bar-title">QR 인식</div><div id="scanCnt" class="bar-right"></div></div>
+  <div id="scanClock" class="scan-clock"></div>
+  <div id="camwrap"><video id="v" playsinline muted></video><div id="frame"></div><div id="camoff">카메라를 켜는 중...</div></div>
+  <div id="result" class="idle">QR 코드를 네모 칸에 맞춰 주세요</div>
+  <div id="camerr" class="warnbox" hidden></div>
+  <div class="row">
+    <input id="manual" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ID 직접 입력 (숫자·영문)" autocomplete="off">
+    <button id="manualBtn" class="btn">확인</button>
+  </div>
+  <div class="row">
+    <label class="btn sub">사진으로 인식<input id="photo" type="file" accept="image/*" capture="environment" hidden></label>
+    <button id="camBtn" class="btn sub">카메라 다시 켜기</button>
+  </div>
+  <div class="row"><button id="camSw" class="btn sub">전면/후면 카메라 전환</button></div>
+  <div class="row"><button id="undoBtn" class="btn danger" hidden>방금 기록 취소</button></div>
+  <h3>오늘 기록</h3>
+  <div id="todayList" class="list"></div>
+</section>
+
+<!-- 관리자 로그인 -->
+<section id="v-pin" class="view" hidden>
+  <div class="bar"><button class="back" data-back>← 홈</button><div class="bar-title">관리자 로그인</div><div class="bar-right"></div></div>
+  <div class="pinbox">
+    <div id="pinMsg" class="pinmsg"></div>
+    <div id="roleTog" class="row"><button id="roleAdmin">관리자</button><button id="roleSuper" class="sub">최고 관리자</button></div>
+    <input id="loginId" type="text" autocomplete="off" autocapitalize="off" placeholder="아이디">
+    <input id="pinInput" type="password" autocomplete="off" placeholder="비밀번호">
+    <input id="pinInput2" type="password" autocomplete="off" placeholder="비밀번호 확인" hidden>
+    <button id="pinOk" class="bigbtn blue">확인</button>
+    <button id="pinRestore" class="btn sub" style="display:block;width:100%;margin-top:12px" hidden>백업 파일에서 복원 (새 기기)</button>
+    <div id="pinHint" class="hint"></div>
+  </div>
+</section>
+
+<!-- 관리자 -->
+<section id="v-admin" class="view" hidden>
+  <div class="bar"><button class="back" data-back>← 나가기</button><div class="bar-title">관리자 모드</div><div class="bar-right"></div></div>
+  <nav id="tabs">
+    <button data-tab="emp" class="on">인원</button>
+    <button data-tab="qr">QR</button>
+    <button data-tab="meal">식수현황</button>
+    <button data-tab="set">설정</button>
+    <button data-tab="acct">계정</button>
+  </nav>
+  <div id="panel"></div>
+</section>
+
+<div id="modal" hidden><div id="sheet"></div></div>
+<div id="printArea"></div>
+
+<script src="lib/jsQR.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="lib/exceljs.min.js"></script>
+<script src="holidays.js"></script>
+<script src="app.js"></script>
+<script src="excel.js"></script>
+<script src="admin.js"></script>
+<script>A.init();</script>
+</body>
+</html>

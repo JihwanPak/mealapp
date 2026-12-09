@@ -1,0 +1,16 @@
+{
+  "name": "식수 체크",
+  "short_name": "식수체크",
+  "description": "QR로 중식 식수를 기록하고 엑셀로 내보내는 오프라인 앱",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f4f7",
+  "theme_color": "#0b5cad",
+  "lang": "ko",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
